@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "owner": "CCB.Native",
+  "plugin": "CCBNative.dll",
+  "domain": "GameCore.Gameplay",
+  "namespace": "CCBNative",
+  "abi": 1,
+  "scope": "embedded",
+  "capabilities": [
+    {
+      "id": "appeal",
+      "version": 1,
+      "exclusive": [
+        "GameCore::Rules::Appeal::Instance::GetAppeal"
+      ],
+      "methods": {
+        "SetAppealContribution": {
+          "args": [
+            "source",
+            "plot",
+            "amount"
+          ],
+          "returns": [
+            "accepted"
+          ],
+          "access": "write"
+        }
+      }
+    },
+    {
+      "id": "trade",
+      "version": 1,
+      "exclusive": [],
+      "methods": {
+        "GetActiveRoute": {
+          "args": [
+            "originPlayer",
+            "originCity",
+            "destinationPlayer",
+            "destinationCity"
+          ],
+          "returns": [
+            "routeSerial",
+            "startedTurn",
+            "traderId",
+            "steps",
+            "earliestTurn"
+          ],
+          "access": "read"
+        },
+        "CompleteRoute": {
+          "args": [
+            "originPlayer",
+            "originCity",
+            "destinationPlayer",
+            "destinationCity",
+            "routeSerial",
+            "startedTurn",
+            "traderId"
+          ],
+          "returns": [
+            "finished"
+          ],
+          "access": "write"
+        }
+      }
+    }
+  ]
+}

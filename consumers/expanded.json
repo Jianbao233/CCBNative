@@ -1,0 +1,18 @@
+{
+  "modId": "c8f7761c-66cf-446c-b1ea-a818a760a3fb",
+  "owner": "CCB.CivilizationsExpanded",
+  "abi": 1,
+  "optional": true,
+  "uses": {
+    "appeal": {
+      "version": 1,
+      "source": 1,
+      "script": "Gameplay/CCB213_Appeal.lua"
+    },
+    "trade": {
+      "access": "write",
+      "version": 1,
+      "script": "Gameplay/CCB213_WalesRoutes.lua"
+    }
+  }
+}

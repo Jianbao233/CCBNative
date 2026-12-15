@@ -1,0 +1,56 @@
+{
+  "release": "1.5.5",
+  "url": "https://github.com/sociometry/Civ6DllLoader",
+  "loader": {
+    "GameCore_XP2_Shell_FinalRelease.dll": "3a582c18352e37835cbf19ecfc7bb35fe85b8d611b3b8163d007b18e258d6391",
+    "Civ6DllLoader.runtime.dll": "828591a4fe4a2b5a9443fdc66bc8f163caf30395973d80f59f2674692afc438d"
+  },
+  "modules": {
+    "founder": "GameCore/CityStateFounder.dll",
+    "rules": "GameCore/CCB140TeoWarProbe.dll",
+    "missions": "GameCore/CCB140MissionProbe.dll",
+    "ghost": "Global/CCBGhostFix.dll",
+    "ghostCore": "GameCore/CCBGhostFixCore.dll",
+    "check": "Global/CCBModCheck.dll",
+    "integrity": "Global/CCBRuntimeIntegrity.dll",
+    "native": "GameCore/CCBNative.dll"
+  },
+  "clients": {
+    "CCB经典版": [
+      "831336d3-e249-434b-9688-cd7cf24cde84",
+      "founder",
+      "rules",
+      "missions",
+      "native"
+    ],
+    "CityStateFounder": [
+      "de55664b-313e-451f-9488-23f168359b9d",
+      "founder",
+      "native"
+    ],
+    "CCBToolbox": [
+      "a7026192-7310-4733-a297-9f90564b6466",
+      "check",
+      "integrity",
+      "ghost",
+      "ghostCore",
+      "native"
+    ],
+    "JianbaoMultiplayerCheck": [
+      "c48e7864-7029-4dda-9814-3736791a9ba7",
+      "check",
+      "integrity",
+      "native"
+    ],
+    "GhostFix": [
+      "c7e9d5b2-8f4a-4a3e-9c21-6b7a2f4e8d01",
+      "ghost",
+      "ghostCore",
+      "native"
+    ],
+    "CCB拓展2.0_Beta": [
+      "c8f7761c-66cf-446c-b1ea-a818a760a3fb",
+      "native"
+    ]
+  }
+}
