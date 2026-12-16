@@ -1,0 +1,18 @@
+{
+  "modId": "a7026192-7310-4733-a297-9f90564b6466",
+  "owner": "CCB.Toolbox",
+  "abi": 1,
+  "optional": true,
+  "uses": {
+    "researchOverflow": {
+      "version": 1,
+      "access": "read",
+      "script": "InGame/TechCivicProgress/TechAndCivicSupport.lua"
+    },
+    "turnBatch": {
+      "version": 1,
+      "access": "write",
+      "script": "InGame/TurnAccelerator/CCBRoom.lua"
+    }
+  }
+}

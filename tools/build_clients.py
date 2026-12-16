@@ -28,19 +28,20 @@ def compile_all(toolkit, founder, rules, work):
     m.LOADER=work/'sdk'
     (m.LOADER/'common').mkdir(parents=True)
     shutil.copyfile(SDK/'HookAPI.h',m.LOADER/'common/HookAPI.h')
-    for folder in ('src/ghostfix','src/ccb_modcheck','src/runtime_integrity','tests/ccb_modcheck'):
+    for folder in ('src/turn_accelerator','src/ghostfix','src/ccb_modcheck','src/runtime_integrity','tests/ccb_modcheck'):
         shutil.copytree(toolkit/'native'/folder,m.ROOT/folder)
-    m.COMMON.append('/Brepro')
+    if '/Brepro' not in m.COMMON: m.COMMON.append('/Brepro')
     ghost=m.ROOT/'src/ghostfix/ghostfix_core_plugin.cpp'
     text=ghost.read_text(encoding='utf8')
-    if text.count(',12,kSectionImage)')!=1 or text.count('&HookAPI::ResolveByRvaEx,')!=1:
-        raise ValueError('review GhostFix SDK migration')
-    text=text.replace(',12,kSectionImage)',',kSectionImage)').replace('&HookAPI::ResolveByRvaEx,','&HookAPI::RegisterRequirement,&HookAPI::ResolveByRvaEx,')
-    text=text.replace('|| !info.base)', '|| !info.base || info.imageSize < 0x383E0 + 12)')
-    ghost.write_bytes(text.encode())
-    bump(ghost.parent/'ghostfix_plugin.rc','1.0.10.0','1.0.10.1')
-    bump(m.ROOT/'src/ccb_modcheck/ccb_modcheck.rc','0.1.10.0','0.1.10.1')
-    bump(m.ROOT/'src/runtime_integrity/runtime_integrity.rc','0.1.0.0','0.1.0.1')
+    if 'RegisterRequirement,&HookAPI::ResolveByRvaEx,' not in text:
+        if text.count(',12,kSectionImage)')!=1 or text.count('&HookAPI::ResolveByRvaEx,')!=1:
+            raise ValueError('review GhostFix SDK migration')
+        text=text.replace(',12,kSectionImage)',',kSectionImage)').replace('&HookAPI::ResolveByRvaEx,','&HookAPI::RegisterRequirement,&HookAPI::ResolveByRvaEx,')
+        text=text.replace('|| !info.base)', '|| !info.base || info.imageSize < 0x383E0 + 12)')
+        ghost.write_bytes(text.encode())
+        bump(ghost.parent/'ghostfix_plugin.rc','1.0.10.0','1.0.10.1')
+        bump(m.ROOT/'src/ccb_modcheck/ccb_modcheck.rc','0.1.10.0','0.1.10.1')
+        bump(m.ROOT/'src/runtime_integrity/runtime_integrity.rc','0.1.0.0','0.1.0.1')
     m.build_other_plugins(work/'plugins',out)
     core=out/m.BIN/'Plugins/GameCore'
     for path,old,new in ((founder/'native/csf_plugin.rc','1.1.4.0','1.1.4.1'),

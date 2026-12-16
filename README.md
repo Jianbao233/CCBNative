@@ -5,6 +5,7 @@
 ## 注册与共存
 
 - [能力清单](native/registry.json) 定义 Gameplay 全局表、版本、签名和独占点。ABI 1 提供 SetAppealContribution、GetActiveRoute、CompleteRoute。魅力按来源覆盖，来源之间相加。来源范围 1 至 16。完成商路只有一个写入方。
+- [工具箱](consumers/toolbox.json) 使用独立扩展 CCBToolboxXP2。它在 UI 仅读取本地玩家的研究溢出，在 Gameplay 按全房能力启用过回合优化。扩展与框架共用注册表，工具箱提供扩展实现，其他宿主无需分发。框架 DLL 保持一致。
 - [使用方](consumers/expanded.json) 按 MOD GUID 声明实际用到的能力。[包清单](native/packages.json) 按插件名登记共享产物和分发范围。只携带库的 MOD 不因此获得新玩法。自研组件针对 Steam Windows x64 风云变幻指定核心，版本不符拒绝注册。
 - 加载时核对实际 Loader、核心和接口。接入者必须核对方法存在性。联机通过原生同步操作收齐全部玩家的组件能力与构建身份再逐项启用，不能依据房主的本地文件替其他玩家决定。新对局、加载与重新加入时重新确认。接口异常停止后续调用。框架不能从任意进程级错误中恢复。
 
@@ -22,7 +23,7 @@ python -B tests/check_native.py
 
 最后一项另需 pefile 和已安装的游戏，CIV6_ROOT 可指定安装根目录。构建结果在 torelease/module 下，仅是嵌入材料。MOD 构建时应按上游说明设置自身 PackageId 和 Expansion2 的 GameCore_XP2_Shell，并将 DLL 登记到自身清单。使用 tools/bundle.py 核对包体。
 
-维护多个 MOD 时可在 VS x64 开发环境运行 tools/build_clients.py，依次传入工具箱源码目录、建邦源码目录、规则插件源码目录和新建的中间目录。各自的业务源码和资源由其维护者提供。tools/candidates.py 接收工坊工作区根、上一步的 out、已构建的拓展包和新候选名，仅生成审查副本。不会更新已发布内容。
+维护多个 MOD 时可在 VS x64 开发环境运行 tools/build_clients.py，依次传入工具箱源码目录、建邦源码目录、规则插件源码目录和新建的中间目录。各自的业务源码和资源由其维护者提供。tools/candidates.py 接收工坊工作区根、上一步的 out、已构建的拓展包和新候选名，另用 --toolbox 指定已构建的工具箱内容根目录，仅生成审查副本。不会更新已发布内容。
 
 ## 许可
 

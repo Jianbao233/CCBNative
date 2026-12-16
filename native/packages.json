@@ -13,10 +13,11 @@
     "ghostCore": "GameCore/CCBGhostFixCore.dll",
     "check": "Global/CCBModCheck.dll",
     "integrity": "Global/CCBRuntimeIntegrity.dll",
-    "native": "GameCore/CCBNative.dll"
+    "native": "GameCore/CCBNative.dll",
+    "toolboxXP2": "GameCore/CCBTurnAccelerator.dll"
   },
   "clients": {
-    "CCB经典版": [
+    "CCB\u7ecf\u5178\u7248": [
       "831336d3-e249-434b-9688-cd7cf24cde84",
       "founder",
       "rules",
@@ -34,7 +35,8 @@
       "integrity",
       "ghost",
       "ghostCore",
-      "native"
+      "native",
+      "toolboxXP2"
     ],
     "JianbaoMultiplayerCheck": [
       "c48e7864-7029-4dda-9814-3736791a9ba7",
@@ -48,7 +50,7 @@
       "ghostCore",
       "native"
     ],
-    "CCB拓展2.0_Beta": [
+    "CCB\u62d3\u5c552.0_Beta": [
       "c8f7761c-66cf-446c-b1ea-a818a760a3fb",
       "native"
     ]

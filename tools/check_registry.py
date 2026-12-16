@@ -58,6 +58,7 @@ def check_clients(entry, clients, peers=()):
             ids.add(str(UUID(other['modId'])))
         owners.add(other['owner'].casefold())
     route_writer = None
+    writers = set()
     caps = {c['id']:c for c in entry['capabilities']}
     for c in clients:
         key = str(UUID(c['modId']))
@@ -72,6 +73,11 @@ def check_clients(entry, clients, peers=()):
                     and '\\' not in path and all(part not in ('', '.', '..') for part in path.split('/')),
                     'expected a relative Lua source path')
             require(name in caps and use['version']==caps[name]['version'], 'capability version')
+            if name=='turnBatch':
+                require(use.get('access')=='write' and name not in writers,'turn batch ownership')
+                writers.add(name)
+            if name=='researchOverflow':
+                require(use.get('access')=='read','overflow is read-only')
             if name=='trade':
                 require(use.get('access') in ('read','write'), 'trade access')
                 if use['access']=='write':
@@ -86,8 +92,11 @@ def check_clients(entry, clients, peers=()):
 def check(extra=()):
     entry = read(LOCAL)
     peers = [read(path) for path in extra]
-    validate([entry, *peers])
-    check_clients(entry, [read(p) for p in sorted((ROOT/'consumers').glob('*.json'))], peers)
+    extensions = entry.get('extensions', [])
+    validate([entry, *extensions, *peers])
+    contracts = dict(entry, capabilities=entry['capabilities'] +
+                     [cap for extension in extensions for cap in extension['capabilities']])
+    check_clients(contracts, [read(p) for p in sorted((ROOT/'consumers').glob('*.json'))], peers)
     require('modId' not in entry and not list(ROOT.glob('*.modinfo')), 'framework cannot be a mod')
     require((entry['domain'],entry['scope'],entry['abi']) ==
             ('GameCore.Gameplay','embedded',1), 'review scope or ABI change')

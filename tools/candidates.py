@@ -91,7 +91,12 @@ def refresh_founder(dest):
         for f in sorted(dest.rglob('*')) if f.is_file() and f!=p]
     jsonfile(p,data)
 
-def generate(workspaces,plugins,beta,stamp):
+def generate(workspaces,plugins,beta,stamp,toolbox):
+    # Old templates do not contain the matching scripts or component identity.
+    verify(toolbox,'CCBToolbox')
+    rules=(toolbox/'InGame/TurnAccelerator/CCBRoom.lua').read_text(encoding='utf8')
+    for mod in ('native','toolboxXP2'):
+        require(sha(toolbox/BIN/'Plugins'/SPEC['modules'][mod]) in rules,'stale toolbox build identity')
     root=(ROOT/'torelease'/stamp).resolve()
     require(root.parent==(ROOT/'torelease').resolve(),'use a fresh candidate name')
     root.mkdir(parents=True,exist_ok=False)
@@ -99,10 +104,10 @@ def generate(workspaces,plugins,beta,stamp):
     for name,(guid,*modules) in SPEC['clients'].items():
         ws=workspaces/name
         dest=root/name/'content'
-        source=beta if name==BETA else ws/'content'
+        source={BETA:beta,'CCBToolbox':toolbox}.get(name,ws/'content')
         require(not any(p.is_symlink() or p.is_junction() for p in source.rglob('*')),'linked workspace')
-        shutil.copytree(source,dest,ignore=None if name==BETA else shutil.ignore_patterns('*.dll'))
-        if name!=BETA:
+        shutil.copytree(source,dest,ignore=None if name in (BETA,'CCBToolbox') else shutil.ignore_patterns('*.dll'))
+        if name not in (BETA,'CCBToolbox'):
             install_loader(dest)
             for mod in modules:
                 rel=BIN/'Plugins'/SPEC['modules'][mod]
@@ -126,4 +131,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     for key in ('workspaces','plugins','beta'): p.add_argument(key,type=Path)
     p.add_argument('stamp')
+    p.add_argument('--toolbox',required=True,type=Path)
     generate(**vars(p.parse_args()))

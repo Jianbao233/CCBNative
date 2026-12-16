@@ -6,13 +6,16 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 from bundle import validate_spec, SPEC, source_files, ROOT
 validate_spec()
 names=list(SPEC['clients'])
-for case in ('id','plugin','module','missing','path'):
+for case in ('id','plugin','module','missing','path','extension'):
     item=deepcopy(SPEC)
     one,two=(item['clients'][k] for k in names[:2])
     if case=='id': two[0]=one[0]
     if case=='plugin': two.append(two[-1])
     if case=='module': item['modules']['native']=item['modules']['founder']
     if case=='missing': two.remove('native')
+    if case=='extension':
+        item['clients']['CCBToolbox'].remove('toolboxXP2')
+        item['clients'][next(k for k in names if k!='CCBToolbox')].append('toolboxXP2')
     if case=='path': item['modules']['native']='../escape.dll'
     try:
         validate_spec(item)

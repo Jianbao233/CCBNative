@@ -34,6 +34,11 @@ def validate_spec(spec=SPEC):
     require(used==set(spec['modules']), 'unregistered or unused plugin')
     for src in (ROOT/'consumers').glob('*.json'):
         user=read(src)
+        for provider in read(ROOT/'native/registry.json').get('extensions',[]):
+            if set(user['uses']).intersection(c['id'] for c in provider['capabilities']):
+                require(any(user['modId']==key and provider['plugin'] in
+                            [Path(spec['modules'][m]).name for m in plugins]
+                            for key,*plugins in spec['clients'].values()), 'unbundled extension')
         require(any(user['modId']==key and 'native' in plugins for key,*plugins in spec['clients'].values()),
                 'unbound API consumer')
 
@@ -41,7 +46,7 @@ def source_files():
     # Never include unreviewed files from a developer checkout.
     for name in ('LICENSE','README.md','AGENTS.md','native/CCBNative.cpp','native/CCBNative.rc',
                  'native/Trade.h','native/Appeal.h','native/registry.json','native/packages.json',
-                 'consumers/expanded.json','tools/build.py','tools/check_registry.py',
+                 'consumers/expanded.json','consumers/toolbox.json','tools/build.py','tools/check_registry.py',
                  'tools/bundle.py','tools/build_clients.py','tools/candidates.py',
                  'tests/appeal_native.cpp','tests/check_native.py','tests/check_registry.py',
                  'tests/check_packages.py'):

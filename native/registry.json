@@ -65,5 +65,66 @@
         }
       }
     }
+  ],
+  "extensions": [
+    {
+      "schema": 1,
+      "owner": "CCB.Toolbox.XP2",
+      "namespace": "CCBToolboxXP2",
+      "domain": "GameCore.Gameplay+UI",
+      "plugin": "CCBTurnAccelerator.dll",
+      "abi": 1,
+      "capabilities": [
+        {
+          "id": "researchOverflow",
+          "version": 1,
+          "exclusive": [],
+          "methods": {
+            "GetLocalOverflow": {
+              "args": [
+                "kind"
+              ],
+              "returns": [
+                "points"
+              ],
+              "access": "read"
+            }
+          }
+        },
+        {
+          "id": "turnBatch",
+          "version": 1,
+          "exclusive": [
+            "GameCore::UI::CitySnapshot",
+            "GameCore::UI::DiplomaticSnapshot",
+            "GameCore::DeclareWar",
+            "GameCore::AI::Wait",
+            "GameCore::Rules::TileYield",
+            "GameCore::Improvement::CanBuild"
+          ],
+          "methods": {
+            "SetMode": {
+              "args": [
+                "mask"
+              ],
+              "returns": [
+                "enabled"
+              ],
+              "access": "write"
+            },
+            "Stats": {
+              "args": [],
+              "returns": [
+                "merged",
+                "yieldHits",
+                "buildHits",
+                "mismatches"
+              ],
+              "access": "read"
+            }
+          }
+        }
+      ]
+    }
   ]
 }
