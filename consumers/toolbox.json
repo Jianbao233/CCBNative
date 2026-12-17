@@ -13,6 +13,11 @@
       "version": 2,
       "access": "write",
       "script": "InGame/TurnAccelerator/CCBRoom.lua"
+    },
+    "disconnectHandoff": {
+      "version": 1,
+      "access": "write",
+      "script": "InGame/TurnAccelerator/CCBRoom.lua"
     }
   }
 }

@@ -121,6 +121,24 @@
               "access": "read"
             }
           }
+        },
+        {
+          "id": "disconnectHandoff",
+          "version": 1,
+          "exclusive": [
+            "GameCore::Player::Processor::DecisionPass"
+          ],
+          "methods": {
+            "Handoff": {
+              "args": [
+                "seatOrRelease"
+              ],
+              "returns": [
+                "acceptedSeat"
+              ],
+              "access": "write"
+            }
+          }
         }
       ]
     }

@@ -73,8 +73,8 @@ def check_clients(entry, clients, peers=()):
                     and '\\' not in path and all(part not in ('', '.', '..') for part in path.split('/')),
                     'expected a relative Lua source path')
             require(name in caps and use['version']==caps[name]['version'], 'capability version')
-            if name=='turnBatch':
-                require(use.get('access')=='write' and name not in writers,'turn batch ownership')
+            if name in ('turnBatch','disconnectHandoff'):
+                require(use.get('access')=='write' and name not in writers,f'{name} ownership')
                 writers.add(name)
             if name=='researchOverflow':
                 require(use.get('access')=='read','overflow is read-only')

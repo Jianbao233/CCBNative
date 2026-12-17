@@ -59,11 +59,11 @@ ext,=base['extensions']
 tc=read(LOCAL.parents[1]/'consumers/toolbox.json')
 contract=dict(base,capabilities=base['capabilities']+ext['capabilities'])
 check_clients(contract,[one,tc])
-for case in ('turnBatch','researchOverflow','owner'):
+for case in ('turnBatch','disconnectHandoff','researchOverflow','owner'):
     other=deepcopy(tc)
     other.update(owner='Test',modId=two['modId'])
     if case!='owner':
-        other['uses']={case:dict(other['uses'][case],access='read' if case=='turnBatch' else 'write')}
+        other['uses']={case:dict(other['uses'][case],access='read' if case in ('turnBatch','disconnectHandoff') else 'write')}
     try: check_clients(contract,[tc,other])
     except ValueError: pass
     else: raise AssertionError(case)

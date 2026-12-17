@@ -5,7 +5,7 @@
 ## 注册与共存
 
 - [能力清单](native/registry.json) 定义 Gameplay 全局表、版本、签名和独占点。ABI 1 提供 SetAppealContribution、GetActiveRoute、CompleteRoute。魅力按来源覆盖，来源之间相加。来源范围 1 至 16。完成商路只有一个写入方。
-- [工具箱](consumers/toolbox.json) 使用独立扩展 CCBToolboxXP2。它在 UI 仅读取本地玩家的研究溢出，在 Gameplay 按全房能力启用过回合优化。扩展与框架共用注册表，工具箱提供扩展实现，其他宿主无需分发。框架 DLL 保持一致。
+- [工具箱](consumers/toolbox.json) 使用独立扩展 CCBToolboxXP2。它在 UI 仅读取本地玩家的研究溢出，在 Gameplay 按全房能力启用过回合优化。断线保护由同一扩展的可选 Handoff 提供，仅在所有席位确认兼容后生效。断线前传入玩家编号，交接结束传入 -1 释放，不改变席位归属。扩展与框架共用注册表，工具箱提供扩展实现，其他宿主无需分发。框架 DLL 保持一致。
 - [使用方](consumers/expanded.json) 按 MOD GUID 声明实际用到的能力。[包清单](native/packages.json) 按插件名登记共享产物和分发范围。只携带库的 MOD 不因此获得新玩法。自研组件针对 Steam Windows x64 风云变幻指定核心，版本不符拒绝注册。
 - 加载时核对实际 Loader、核心和接口。接入者必须核对方法存在性。联机通过原生同步操作收齐全部玩家的组件能力与构建身份再逐项启用，不能依据房主的本地文件替其他玩家决定。新对局、加载与重新加入时重新确认。接口异常停止后续调用。框架不能从任意进程级错误中恢复。
 
