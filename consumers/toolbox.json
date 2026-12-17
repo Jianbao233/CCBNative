@@ -10,7 +10,7 @@
       "script": "InGame/TechCivicProgress/TechAndCivicSupport.lua"
     },
     "turnBatch": {
-      "version": 1,
+      "version": 2,
       "access": "write",
       "script": "InGame/TurnAccelerator/CCBRoom.lua"
     }

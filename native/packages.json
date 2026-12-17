@@ -14,7 +14,8 @@
     "check": "Global/CCBModCheck.dll",
     "integrity": "Global/CCBRuntimeIntegrity.dll",
     "native": "GameCore/CCBNative.dll",
-    "toolboxXP2": "GameCore/CCBTurnAccelerator.dll"
+    "toolboxXP2": "GameCore/CCBTurnAccelerator.dll",
+    "toolboxSync": "Global/CCBPerfSync.dll"
   },
   "clients": {
     "CCB\u7ecf\u5178\u7248": [
@@ -36,7 +37,8 @@
       "ghost",
       "ghostCore",
       "native",
-      "toolboxXP2"
+      "toolboxXP2",
+      "toolboxSync"
     ],
     "JianbaoMultiplayerCheck": [
       "c48e7864-7029-4dda-9814-3736791a9ba7",

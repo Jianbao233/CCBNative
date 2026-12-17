@@ -93,14 +93,12 @@
         },
         {
           "id": "turnBatch",
-          "version": 1,
+          "version": 2,
           "exclusive": [
-            "GameCore::UI::CitySnapshot",
-            "GameCore::UI::DiplomaticSnapshot",
-            "GameCore::DeclareWar",
-            "GameCore::AI::Wait",
-            "GameCore::Rules::TileYield",
-            "GameCore::Improvement::CanBuild"
+            "GameCore::AI::CultureAi_GreatWorks::Execute",
+            "GameCore::OnPlotChanged::GetPurchasedPlots",
+            "Global::FGameSyncManager::Register",
+            "Global::FGameSyncManager::Unregister"
           ],
           "methods": {
             "SetMode": {
@@ -115,9 +113,9 @@
             "Stats": {
               "args": [],
               "returns": [
-                "merged",
-                "yieldHits",
-                "buildHits",
+                "humanSkipped",
+                "plotCalls",
+                "plotMatches",
                 "mismatches"
               ],
               "access": "read"

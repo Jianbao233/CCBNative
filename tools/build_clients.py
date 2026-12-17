@@ -28,7 +28,7 @@ def compile_all(toolkit, founder, rules, work):
     m.LOADER=work/'sdk'
     (m.LOADER/'common').mkdir(parents=True)
     shutil.copyfile(SDK/'HookAPI.h',m.LOADER/'common/HookAPI.h')
-    for folder in ('src/turn_accelerator','src/ghostfix','src/ccb_modcheck','src/runtime_integrity','tests/ccb_modcheck'):
+    for folder in ('third_party/civ6-performance','src/turn_accelerator','src/ghostfix','src/ccb_modcheck','src/runtime_integrity','tests/ccb_modcheck'):
         shutil.copytree(toolkit/'native'/folder,m.ROOT/folder)
     if '/Brepro' not in m.COMMON: m.COMMON.append('/Brepro')
     ghost=m.ROOT/'src/ghostfix/ghostfix_core_plugin.cpp'
